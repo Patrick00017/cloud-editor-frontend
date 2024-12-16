@@ -18,6 +18,7 @@ const EmptyContainer = ({ nodes, window }) => {
         epoch,
         task,
         image_url,
+        predict,
         lr,
     } = useRootEngine(nodes, engine, {})
     const [api, contextHolder] = notification.useNotification();
@@ -31,11 +32,11 @@ const EmptyContainer = ({ nodes, window }) => {
 
     const run = useCallback(() => {
         console.log("run function called.")
-        console.log(model_name, image_url);
+        console.log(model_name, image_url, predict);
         if(model_name === undefined) {
             return;
         }
-        if(image_url === undefined){
+        if(predict === undefined){
             console.log('train');    
             request_model_train({
                 model: model_name,
@@ -59,7 +60,7 @@ const EmptyContainer = ({ nodes, window }) => {
             console.log('predict');
             request_model_predict({
                 model_name,
-                image_url,
+                predict,
                 task
             }, (response)=>{
                 console.log(response.data)

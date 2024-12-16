@@ -81,6 +81,41 @@ config
         ],
     })
     .addPortType({
+        type: "backbone",
+        name: "backbone",
+        label: "骨干网络",
+        color: Colors.red,
+        controls: [
+            Controls.select({
+                name: "backbone",
+                label: "backbone",
+                options: [
+                    { value: "resnet18d.ra2_in1k", label: "resnet18d.ra2_in1k" },
+                    { value: "resnet34.bt_in1k", label: "resnet34.bt_in1k" },
+                    { value: "resnet152.tv2_in1k", label: "resnet152.tv2_in1k" },
+                    { value: "wide_resnet101_2.tv2_in1k", label: "wide_resnet101_2.tv2_in1k" },
+                    { value: "resnext101_32x8d.fb_wsl_ig1b_ft_in1k", label: "resnext101_32x8d.fb_wsl_ig1b_ft_in1k" },
+                    { value: "mobilenetv3_large_100", label: "mobilenetv3_large_100" },
+                    { value: "mobilenetv3_large_100.ra_in1k", label: "mobilenetv3_large_100.ra_in1k" },
+                    { value: "mobilenetv2_140.ra_in1k", label: "mobilenetv2_140.ra_in1k" },
+                    { value: "mobilenetv4_conv_medium.e250_r384_in12k", label: "mobilenetv4_conv_medium.e250_r384_in12k" },
+                    { value: "mobilenetv3_small_100.lamb_in1k", label: "mobilenetv3_small_100.lamb_in1k" },
+                    { value: "mobilenetv4_conv_large.e500_r256_in1k", label: "mobilenetv4_conv_large.e500_r256_in1k" },
+                    { value: "vit_small_patch16_224.augreg_in1k", label: "vit_small_patch16_224.augreg_in1k" },
+                    { value: "vit_base_patch32_224.augreg_in21k", label: "vit_base_patch32_224.augreg_in21k" },
+                    { value: "vit_small_patch32_224.augreg_in21k_ft_in1k", label: "vit_small_patch32_224.augreg_in21k_ft_in1k" },
+                    { value: "vit_small_patch16_224.dino", label: "vit_small_patch16_224.dino" },
+                    { value: "vit_base_patch16_rope_reg1_gap_256.sbb_in1k", label: "vit_base_patch16_rope_reg1_gap_256.sbb_in1k" },
+                    { value: "maxxvitv2_rmlp_base_rw_224.sw_in12k_ft_in1k", label: "maxxvitv2_rmlp_base_rw_224.sw_in12k_ft_in1k" },
+                    { value: "efficientformerv2_s2.snap_dist_in1k", label: "efficientformerv2_s2.snap_dist_in1k" },
+                    { value: "swin_s3_base_224.ms_in1k", label: "swin_s3_base_224.ms_in1k" },
+                    { value: "densenet121.ra_in1k", label: "densenet121.ra_in1k" },
+                    { value: "vgg19.tv_in1k", label: "vgg19.tv_in1k" },
+                ],
+            }),
+        ],
+    })
+    .addPortType({
         type: "segdataset",
         name: "segdataset",
         label: "segdataset",
@@ -90,9 +125,7 @@ config
                 name: "segdataset",
                 label: "segdataset",
                 options: [
-                    { value: "MNIST", label: "MNIST" },
-                    { value: "PETS", label: "PETS" },
-                    { value: "CIFAR-10", label: "CIFAR-10" },
+                    { value: "CAMVID", label: "CAMVID" },
                 ],
             }),
         ],
@@ -107,7 +140,9 @@ config
                 name: "clsdataset",
                 label: "clsdataset",
                 options: [
-                    { value: "CAMVID", label: "CAMVID" },
+                    { value: "MNIST", label: "MNIST" },
+                    { value: "PETS", label: "PETS" },
+                    { value: "CIFAR-10", label: "CIFAR-10" },
                 ],
             }),
         ],
@@ -242,12 +277,12 @@ config
         outputs: (ports) => [ports.boolean()],
     })
     .addNodeType({
-        type: "cls_model_train",
-        label: "分类模型训练",
+        type: "model_train",
+        label: "模型训练",
         description: "深度神经网络",
         initialWidth: 200,
         inputs: (ports) => [
-            ports.string({
+            ports.backbone({
                 name: "model_name",
                 label: "模型名称",
             }),
@@ -282,47 +317,7 @@ config
         ],
     })
     .addNodeType({
-        type: "seg_model_train",
-        label: "分割模型训练",
-        description: "深度神经网络",
-        initialWidth: 200,
-        inputs: (ports) => [
-            ports.string({
-                name: "model_name",
-                label: "模型名称",
-            }),
-            ports.segdataset({
-                name: "dataset",
-                label: "数据集",
-            }),
-            ports.task({
-                name: "task",
-                label: "任务",
-            }),
-            ports.number({
-                name: "batch_size",
-                label: "batch大小",
-            }),
-            ports.optimizer({
-                name: "optimizer",
-                label: "优化器",
-            }),
-            ports.number({
-                name: "lr",
-                label: "学习率",
-            }),
-            ports.number({
-                name: "epoch",
-                label: "训练轮数",
-            }),
-            ports.runThis({
-                name: "run",
-                label: "是否运行",
-            }),
-        ],
-    })
-    .addNodeType({
-        type: "cls_model_predict",
+        type: "model_predict",
         label: "模型预测",
         description: "深度神经网络",
         initialWidth: 200,
@@ -331,9 +326,9 @@ config
                 name: "model_name",
                 label: "模型名称",
             }),
-            ports.string({
-                name: "image_url",
-                label: "图片链接",
+            ports.boolean({
+                name: "predict",
+                label: "是否预测",
             }),
             ports.task({
                 name: "task",

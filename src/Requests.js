@@ -20,7 +20,18 @@ export const getCodeList = (variables, callback) => {
         });
 };
 
-export const getModelList = (variables, callback) => { };
+export const getModelList = (variables, callback) => {
+    axios
+        .get(constants.TIMMIP + "/list", variables, {
+            headers: {
+                "Authorization": constants.JWT_HEADER + localStorage.getItem("jwt"),
+                "Cache-Control": "no-cache",
+            },
+        })
+        .then((response) => {
+            callback(response);
+        });
+ };
 
 export const postCode = (variables, callback) => {
     axios
