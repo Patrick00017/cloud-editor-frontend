@@ -31,11 +31,37 @@ export const getModelList = (variables, callback) => {
         .then((response) => {
             callback(response);
         });
- };
+};
+export const getModelStatusList = (variables, callback) => {
+    axios
+        .get(constants.TIMMIP + "/training", variables, {
+            headers: {
+                "Authorization": constants.JWT_HEADER + localStorage.getItem("jwt"),
+                "Cache-Control": "no-cache",
+            },
+        })
+        .then((response) => {
+            callback(response);
+        });
+};
+
+export const removeTrainedModel = (variables, callback) => {
+    axios
+        .post(constants.TIMMIP + "/remove", variables, {
+            headers: {
+                "Authorization": constants.JWT_HEADER + localStorage.getItem("jwt"),
+                "Cache-Control": "no-cache",
+                "Content-Type": "multipart/form-data"
+            },
+        })
+        .then((response) => {
+            callback(response);
+        });
+};
 
 export const postCode = (variables, callback) => {
     axios
-        .post(constants.BASEURL + "/file/fileupload", variables, {
+        .post(constants.TIMMIP + "/code_run", variables, {
             headers: {
                 Authorization: constants.JWT_HEADER + localStorage.getItem("jwt"),
                 "Content-Type": "multipart/form-data",

@@ -18,24 +18,11 @@ import ResultLanding from "./Result/ResultLanding";
 const root = ReactDOM.createRoot(document.getElementById('root'));
 const router = createBrowserRouter([
     {
-        path: '/editor/:id/:filename',
-        // loader: async ({params}) => {
-        //     return axios.post(
-        //         constants.BASEURL + "/file/downloadfile",
-        //         {
-        //             id: Number(params.id)
-        //         },
-        //         {
-        //             headers: {
-        //                 "Authorization": constants.JWT_HEADER + localStorage.getItem('jwt'),
-        //             }
-        //         }
-        //     );
-        // },
+        path: '/editor',
         element: <Landing/>
     },
     {
-        path: '/blueprint/:filename/:nodetype',
+        path: '/blueprint',
         element: <BlueprintEditor/>
     },
     {

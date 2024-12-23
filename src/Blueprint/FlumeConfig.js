@@ -143,6 +143,7 @@ config
                     { value: "MNIST", label: "MNIST" },
                     { value: "PETS", label: "PETS" },
                     { value: "CIFAR-10", label: "CIFAR-10" },
+                    { value: "FLOWERS", label: "FLOWERS" },
                 ],
             }),
         ],

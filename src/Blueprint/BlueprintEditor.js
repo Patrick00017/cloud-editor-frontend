@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from "react";
 import { NodeEditor } from "flume";
 import FlumeConfig from "./FlumeConfig";
 import { runID } from "./FlumeConfig";
@@ -7,20 +7,33 @@ import OutputWindow from "../CodeEditor/OutputWindow";
 import CustomInput from "../CodeEditor/CustomInput";
 import { classnames } from "../utils/general";
 import OutputDetails from "../CodeEditor/OutputDetails";
-import { Modal, Select, FloatButton, Breadcrumb, Menu, Input, Button, Space, notification, Flex } from "antd";
+import {
+    Modal,
+    Select,
+    FloatButton,
+    Breadcrumb,
+    Menu,
+    Input,
+    Button,
+    Space,
+    notification,
+    Flex,
+} from "antd";
 import MnistClassificationResult from "./MnistClassificationResult";
 import {
     AppstoreOutlined,
-    CaretRightOutlined, FileOutlined,
+    CaretRightOutlined,
+    FileOutlined,
     MailOutlined,
-    PlayCircleOutlined, RedoOutlined,
+    PlayCircleOutlined,
+    RedoOutlined,
     SettingOutlined,
     LineChartOutlined,
 } from "@ant-design/icons";
 import { useParams } from "react-router-dom";
 import Result from "../Result/Result";
 import ModelList from "../Introduction/Models/ModelList";
-import { getModelList, runBP } from "../Requests";
+import { getModelList, getModelStatusList, removeTrainedModel, runBP } from "../Requests";
 import Toolbar from "@mui/material/Toolbar";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
@@ -38,54 +51,54 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import RunBPEmptyContainer from "./RunBPEmptyContainer";
-import ResultLanding from '../Result/ResultLanding';
-import {request_model_predict, request_model_train} from "../Requests";
-import {useRootEngine} from "flume";
+import ResultLanding from "../Result/ResultLanding";
+import { request_model_predict, request_model_train } from "../Requests";
+import { useRootEngine } from "flume";
 import engine from "../Blueprint/FlumeEngine";
 
 const drawerWidth = 240;
 
 const buttonStyle = {
-    color: 'white'
-}
+    color: "white",
+};
 
-const default_nodes = [{
-    type: "model_predict",
-    x: -100,
-    y: -100
-}]
+const default_nodes = [
+    {
+        type: "model_predict",
+        x: -100,
+        y: -100,
+    },
+];
 
 const BlueprintEditor = (props) => {
     const { window } = props;
-    let params = useParams();
     /**
      * 指向蓝图编辑器组件的指针
      * @type {React.MutableRefObject<undefined>}
      */
-    const nodeEditor = React.useRef()
+    const nodeEditor = React.useRef();
     /**
      * 从蓝图组件中获取的节点信息, 不带有root,也就是说不可直接运行
      * @type {React.ComponentState}
      */
-    const [nodes, setNodes] = useState(default_nodes)
+    const [nodes, setNodes] = useState(default_nodes);
     /**
      * 在nodes状态之上，添加了root，可直接运行并且用于向服务器上传
      */
-    const [logicNodes, setLogicNodes] = useState({})
+    const [logicNodes, setLogicNodes] = useState({});
     // 用于刷新蓝图组件
-    const [key, setkey] = useState((new Date()).toISOString())
-    // const [isResultModalOpen, setIsResultModalOpen] = useState(false);
-    // 当前蓝图文件名
-    const [filename, setfilename] = React.useState(params.filename);
-    const [isFilenameEdit, setIsFilenameEdit] = React.useState(false);
+    const [key, setkey] = useState(new Date().toISOString());
     // 新建modal
     const [showCreate, setShowCreate] = React.useState(false);
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-    const [isModelTemplateModalOpen, setIsModelTemplateModalOpen] = useState(false);
+    const [isModelStatusModalOpen, setIsModelStatusModalOpen] = useState(
+        false
+    );
     const [drawerOpen, setDrawerOpen] = React.useState(false);
     const [resultDrawerOpen, setResultDrawerOpen] = useState(false);
     const [api, contextHolder] = notification.useNotification();
     const [trainedWeightList, setTrainingWeightList] = useState([]);
+    const [weightStatusList, setWeightStatusList] = useState([]);
 
     const showResultDrawer = () => {
         setResultDrawerOpen(true);
@@ -102,20 +115,26 @@ const BlueprintEditor = (props) => {
         setDrawerOpen(!drawerOpen);
     };
 
-
     useEffect(() => {
         // handleRootNodeChange(params.nodetype)
         // fetch trained weights
         getModelList(null, (res) => {
             console.log(res.data);
-            if(res.data['code'] === 200){
-                setTrainingWeightList(res.data['weights'])
+            if (res.data["code"] === 200) {
+                setTrainingWeightList(res.data["weights"]);
+            } else {
+                console.log("request error");
             }
-            else{
-                console.log('request error');
+        });
+        getModelStatusList(null, (res) => {
+            console.log(res.data);
+            if (res.data["code"] === 200) {
+                setWeightStatusList(res.data["weights"]);
+            } else {
+                console.log("request error");
             }
         })
-    }, [])
+    }, []);
 
     const randomString = (e) => {
         e = e || 32;
@@ -123,213 +142,219 @@ const BlueprintEditor = (props) => {
             a = t.length,
             n = "";
         for (let i = 0; i < e; i++) n += t.charAt(Math.floor(Math.random() * a));
-        return n
-    }
+        return n;
+    };
 
     const addPredictNode = (weight) => {
-        console.log('add predict node')
-        let presentNodes = nodeEditor.current.getNodes()
-        let id = randomString(10)
+        console.log("add predict node");
+        let presentNodes = nodeEditor.current.getNodes();
+        let id = randomString(10);
         presentNodes[id] = {
-            "x": -Math.random() * 200,
-            "y": -Math.random() * 200,
-            "type": "string",
-            "width": 300,
-            "connections": {
-                "inputs": {},
-                "outputs": {}
+            x: -Math.random() * 200,
+            y: -Math.random() * 200,
+            type: "string",
+            width: 300,
+            connections: {
+                inputs: {},
+                outputs: {},
             },
-            "inputData": {
-                "string": {
-                    "string": weight
-                }
+            inputData: {
+                string: {
+                    string: weight,
+                },
             },
-            "id": id
-        }
-        setLogicNodes(presentNodes)
+            id: id,
+        };
+        setLogicNodes(presentNodes);
         console.log(presentNodes);
-        
-        setkey((new Date()).toISOString())
-    }
+
+        setkey(new Date().toISOString());
+    };
 
     const addNode = (type) => {
-        console.log('addnode')
-        let presentNodes = nodeEditor.current.getNodes()
-        let id = randomString(10)
+        console.log("addnode");
+        let presentNodes = nodeEditor.current.getNodes();
+        let id = randomString(10);
         switch (type) {
-            case 'Number':
+            case "Number":
                 presentNodes[id] = {
-                    "x": -Math.random() * 200,
-                    "y": -Math.random() * 200,
-                    "type": "number",
-                    "width": 160,
-                    "connections": {
-                        "inputs": {},
-                        "outputs": {}
+                    x: -Math.random() * 200,
+                    y: -Math.random() * 200,
+                    type: "number",
+                    width: 160,
+                    connections: {
+                        inputs: {},
+                        outputs: {},
                     },
-                    "inputData": {
-                        "number": {
-                            "number": 0
-                        }
+                    inputData: {
+                        number: {
+                            number: 0,
+                        },
                     },
-                    "id": id
-                }
-                break
-            case 'String':
+                    id: id,
+                };
+                break;
+            case "String":
                 presentNodes[id] = {
-                    "x": -Math.random() * 200,
-                    "y": -Math.random() * 200,
-                    "type": "string",
-                    "width": 140,
-                    "connections": {
-                        "inputs": {},
-                        "outputs": {}
+                    x: -Math.random() * 200,
+                    y: -Math.random() * 200,
+                    type: "string",
+                    width: 140,
+                    connections: {
+                        inputs: {},
+                        outputs: {},
                     },
-                    "inputData": {
-                        "string": {
-                            "string": ""
-                        }
+                    inputData: {
+                        string: {
+                            string: "",
+                        },
                     },
-                    "id": id
-                }
-                break
-            case 'Boolean':
+                    id: id,
+                };
+                break;
+            case "Boolean":
                 presentNodes[id] = {
-                    "x": -Math.random() * 200,
-                    "y": -Math.random() * 200,
-                    "type": "boolean",
-                    "width": 140,
-                    "connections": {
-                        "inputs": {},
-                        "outputs": {}
+                    x: -Math.random() * 200,
+                    y: -Math.random() * 200,
+                    type: "boolean",
+                    width: 140,
+                    connections: {
+                        inputs: {},
+                        outputs: {},
                     },
-                    "inputData": {
-                        "boolean": { // port type
-                            "boolean": true // port -> controls name
-                        }
+                    inputData: {
+                        boolean: {
+                            // port type
+                            boolean: true, // port -> controls name
+                        },
                     },
-                    "id": id
-                }
-                break
-            case 'NumberAdd':
+                    id: id,
+                };
+                break;
+            case "NumberAdd":
                 presentNodes[id] = {
-                    "x": -Math.random() * 200,
-                    "y": -Math.random() * 200,
-                    "type": "numberAdd",
-                    "width": 140,
-                    "connections": {
-                        "inputs": {},
-                        "outputs": {}
+                    x: -Math.random() * 200,
+                    y: -Math.random() * 200,
+                    type: "numberAdd",
+                    width: 140,
+                    connections: {
+                        inputs: {},
+                        outputs: {},
                     },
-                    "inputData": {},
-                    "id": id
-                }
-                break
-            case 'CNN':
+                    inputData: {},
+                    id: id,
+                };
+                break;
+            case "CNN":
                 presentNodes[id] = {
-                    "x": -Math.random() * 200,
-                    "y": -Math.random() * 200,
-                    "type": "cnn2d",
-                    "width": 200,
-                    "connections": {
-                        "inputs": {},
-                        "outputs": {}
+                    x: -Math.random() * 200,
+                    y: -Math.random() * 200,
+                    type: "cnn2d",
+                    width: 200,
+                    connections: {
+                        inputs: {},
+                        outputs: {},
                     },
-                    "inputData": {
+                    inputData: {
                         // "boolean": {
                         //     "boolean": false
                         // }
                     },
-                    "id": id
-                }
-                break
+                    id: id,
+                };
+                break;
             default:
-                break
+                break;
         }
-        setLogicNodes(presentNodes)
-        setkey((new Date()).toISOString())
-    }
-    const showModelTemplateModal = () => {
-        setIsModelTemplateModalOpen(true);
+        setLogicNodes(presentNodes);
+        setkey(new Date().toISOString());
     };
     const handleOk = () => {
-        // setIsResultModalOpen(false);
-        setIsCreateModalOpen(false);
-        setIsModelTemplateModalOpen(false);
+        setIsModelStatusModalOpen(false);
     };
     const handleCancel = () => {
-        // setIsResultModalOpen(false);
-        setIsCreateModalOpen(false);
-        setIsModelTemplateModalOpen(false);
+        setIsModelStatusModalOpen(false);
     };
 
     // 用于模版切换
     const handleRootNodeChange = (value) => {
         switch (value) {
-            case 'cnn':
-                setNodes(default_nodes)
+            case "cnn":
+                setNodes(default_nodes);
                 break;
             default:
-                setNodes(default_nodes)
+                setNodes(default_nodes);
         }
-        setLogicNodes({})
-        setkey((new Date()).toISOString())
+        setLogicNodes({});
+        setkey(new Date().toISOString());
     };
     // 当侧边菜单按钮被点击后快捷添加蓝图节点
     const onAddButtonClick = (type) => {
-        console.log('onAddButtonClick')
-        let tmp = nodes
+        console.log("onAddButtonClick");
+        let tmp = nodes;
         tmp.push({
             type: type,
             x: -Math.random() * 200,
-            y: -Math.random() * 200
-        })
-        setNodes(tmp)
-        setkey((new Date()).toISOString())
-    }
+            y: -Math.random() * 200,
+        });
+        setNodes(tmp);
+        setkey(new Date().toISOString());
+    };
 
     // 完成运行到此节点功能，用于设置root节点
     const setRootNode = (nodes) => {
-        console.log('setRootNode');
+        console.log("setRootNode");
         for (let i in nodes) {
-            const inode = nodes[i]
+            const inode = nodes[i];
             for (let j in nodes[i]) {
-                const jnode = inode[j]
-                if (j === 'inputData') {
-                    if ('run' in jnode) {
-                        if (jnode['run']['runID'] && jnode['run']['runID'] === runID) {
-                            inode['root'] = true
-                            return
+                const jnode = inode[j];
+                if (j === "inputData") {
+                    if ("run" in jnode) {
+                        if (jnode["run"]["runID"] && jnode["run"]["runID"] === runID) {
+                            inode["root"] = true;
+                            return;
                         }
                     }
                 }
             }
         }
-    }
+    };
 
     // use to trigger result component
     const runNodes = () => {
-        const nodes = nodeEditor.current.getNodes()
+        const nodes = nodeEditor.current.getNodes();
         // Do whatever you want with the nodes
         // console.log(nodes)
         // setNodes(nodes)
-        console.log(nodes)
-        setRootNode(nodes) // set logic nodes both time
-        setLogicNodes(nodes)
-        setkey((new Date()).toISOString())
-    }
+        console.log(nodes);
+        setRootNode(nodes); // set logic nodes both time
+        setLogicNodes(nodes);
+        setkey(new Date().toISOString());
+    };
 
     const refreshNodes = () => {
-        const nodes = nodeEditor.current.getNodes()
-        setRootNode(nodes)
-        setkey((new Date()).toISOString())
+        const nodes = nodeEditor.current.getNodes();
+        setRootNode(nodes);
+        setkey(new Date().toISOString());
+    };
+
+    const showWeightStatusModal = () => {
+        getModelStatusList(null, (res) => {
+            console.log(res.data);
+            if (res.data["code"] === 200) {
+                setWeightStatusList(res.data["weights"]);
+                setIsModelStatusModalOpen(true)
+            } else {
+                console.log("request error");
+            }
+        })
     }
 
     const drawer = (
         <div>
             <Divider />
             <List>
-                {['Number', 'String', 'Boolean'].map((text, index) => (
+                {["Number", "String", "Boolean"].map((text, index) => (
                     <ListItem key={text} disablePadding>
                         <ListItemButton onClick={(e) => addNode(text)}>
                             <ListItemIcon>
@@ -342,7 +367,7 @@ const BlueprintEditor = (props) => {
             </List>
             <Divider />
             <List>
-                {['NumberAdd'].map((text, index) => (
+                {["NumberAdd"].map((text, index) => (
                     <ListItem key={text} disablePadding>
                         <ListItemButton onClick={(e) => addNode(text)}>
                             <ListItemIcon>
@@ -356,14 +381,18 @@ const BlueprintEditor = (props) => {
             <Divider />
             <List>
                 {trainedWeightList.map((model, index) => (
-                    <ListItem key={model['weight_path']} disablePadding>
-                        <ListItemButton onClick={(e) => addPredictNode(model['weight_path'])}>
+                    <ListItem key={model["weight_path"]} disablePadding>
+                        <ListItemButton
+                            onClick={(e) => {
+                                addPredictNode(model["weight_path"])
+                            }}
+                        >
                             <ListItemIcon>
                                 {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
                             </ListItemIcon>
                             <Flex vertical>
-                                <ListItemText primary={model['weight_path']} />
-                                <ListItemText secondary={model['task']} />
+                                <ListItemText primary={model["weight_path"]} />
+                                <ListItemText secondary={model["task"]} />
                             </Flex>
                         </ListItemButton>
                     </ListItem>
@@ -371,16 +400,15 @@ const BlueprintEditor = (props) => {
             </List>
         </div>
     );
-    const container = window !== undefined ? () => window().document.body : undefined;
+    const container =
+        window !== undefined ? () => window().document.body : undefined;
 
     return (
         <div className="w-screen h-screen">
             {/*<Menu theme={"dark"} onClick={onMenuClick} mode="horizontal" items={menuItems}/>*/}
-            <Box sx={{ display: 'flex' }}>
+            <Box sx={{ display: "flex" }}>
                 <CssBaseline />
-                <AppBar
-                    position="fixed"
-                >
+                <AppBar position="fixed">
                     <Toolbar>
                         <IconButton
                             color="inherit"
@@ -390,15 +418,23 @@ const BlueprintEditor = (props) => {
                         >
                             <MenuIcon />
                         </IconButton>
-                        <Button type="primary" icon={<LineChartOutlined />} onClick={showResultDrawer}>
+                        <Button
+                            type="primary"
+                            icon={<LineChartOutlined />}
+                            onClick={showResultDrawer}
+                        >
                             结果
+                        </Button>
+                        <Button
+                            type="secondary"
+                            icon={<LineChartOutlined />}
+                            onClick={showWeightStatusModal}
+                        >
+                            训练状态
                         </Button>
                     </Toolbar>
                 </AppBar>
-                <Box
-                    component="nav"
-                    aria-label="mailbox folders"
-                >
+                <Box component="nav" aria-label="mailbox folders">
                     {/* The implementation can be swapped with js to avoid SEO duplication of links. */}
                     <Drawer
                         container={container}
@@ -411,7 +447,12 @@ const BlueprintEditor = (props) => {
                 </Box>
                 <Box
                     component="main"
-                    sx={{ flexGrow: 1, p: 0, width: { sm: `calc(100% - ${drawerWidth}px)` }, height: '100vh' }}
+                    sx={{
+                        flexGrow: 1,
+                        p: 0,
+                        width: { sm: `calc(100% - ${drawerWidth}px)` },
+                        height: "100vh",
+                    }}
                 >
                     {/*<Toolbar/>*/}
                     <div className="flex flex-col justify-start items-end h-full w-full">
@@ -457,11 +498,16 @@ const BlueprintEditor = (props) => {
                             nodes={logicNodes}
                         />
                     </div>
-                    <FloatButton icon={<CaretRightOutlined />} type="primary" onClick={runNodes} style={{ right: 24 }} />
+                    <FloatButton
+                        icon={<CaretRightOutlined />}
+                        type="primary"
+                        onClick={runNodes}
+                        style={{ right: 24 }}
+                    />
 
                     <Modal
                         title="打开"
-                        open={isModelTemplateModalOpen}
+                        open={isModelStatusModalOpen}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         centered={true}
@@ -469,7 +515,50 @@ const BlueprintEditor = (props) => {
                         height={600}
                         footer={null}
                     >
-                        <ModelList />
+                        <List>
+                            {weightStatusList.map((model, index) => (
+                                <ListItem key={model["weight_path"]} disablePadding>
+                                    <ListItemButton
+                                        onClick={(e) => {
+                                            // addPredictNode(model["weight_path"])
+                                        }}
+                                    >
+                                        <ListItemIcon>
+                                            {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+                                        </ListItemIcon>
+                                        <Flex horizontal>
+                                            <ListItemText primary={model["weight_path"]} />
+                                            <ListItemText secondary={model["task"]} />
+                                            <ListItemText secondary={model["status"]} />
+                                            <Flex vertical>
+                                                <Button
+                                                    type="primary"
+                                                    icon={<LineChartOutlined />}
+                                                    onClick={(e) => {
+                                                        console.log(model['weight_path']);
+                                                        removeTrainedModel({
+                                                            path: model['weight_path']
+                                                        }, (res) => {
+                                                            console.log('remove');
+                                                            getModelStatusList(null, (res) => {
+                                                                console.log(res.data);
+                                                                if (res.data["code"] === 200) {
+                                                                    setWeightStatusList(res.data["weights"]);
+                                                                } else {
+                                                                    console.log("request error");
+                                                                }
+                                                            })
+                                                        })
+                                                    }}
+                                                >
+                                                    结果
+                                                </Button>
+                                            </Flex>
+                                        </Flex>
+                                    </ListItemButton>
+                                </ListItem>
+                            ))}
+                        </List>
                     </Modal>
                 </Box>
             </Box>
@@ -477,7 +566,8 @@ const BlueprintEditor = (props) => {
                 {/* <Button type="primary" onClick={showResultDrawer}>
                     Open Result Drawer
                 </Button> */}
-                <Drawer title="ResultDrawer"
+                <Drawer
+                    title="ResultDrawer"
                     onClose={onResultDrawerClose}
                     open={resultDrawerOpen}
                     placement="right"
@@ -496,7 +586,7 @@ const BlueprintEditor = (props) => {
             {/* right drawer for results */}
             <RunBPEmptyContainer nodes={logicNodes} window={window} key={key} />
         </div>
-    )
-}
+    );
+};
 
 export default BlueprintEditor;

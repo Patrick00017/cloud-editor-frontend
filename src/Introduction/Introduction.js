@@ -48,14 +48,14 @@ const Introduction = () => {
                                 <a
                                     className="font-semibold text-gray-400 hover:text-white"
                                 >
-                                    <Link to={'/editor/17/hello3'}>
+                                    <Link to={'/editor'}>
                                         <span>代码编辑器</span>
                                     </Link>
                                 </a>
                                 <a
                                     className="font-semibold text-gray-400 hover:text-white"
                                 >
-                                    <Link to={"/blueprint/cnn/cnn"}>
+                                    <Link to={"/blueprint"}>
                                         <span>可视化编辑器</span>
                                     </Link>
                                 </a>
