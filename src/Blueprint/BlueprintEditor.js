@@ -33,7 +33,7 @@ import {
 import { useParams } from "react-router-dom";
 import Result from "../Result/Result";
 import ModelList from "../Introduction/Models/ModelList";
-import { getModelList, getModelStatusList, removeTrainedModel, runBP } from "../Requests";
+import { getModelList, getModelStatusList, removeTrainedModel, renameTrainedModel, runBP } from "../Requests";
 import Toolbar from "@mui/material/Toolbar";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
@@ -89,16 +89,23 @@ const BlueprintEditor = (props) => {
     // 用于刷新蓝图组件
     const [key, setkey] = useState(new Date().toISOString());
     // 新建modal
-    const [showCreate, setShowCreate] = React.useState(false);
-    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isModelStatusModalOpen, setIsModelStatusModalOpen] = useState(
+        false
+    );
+    const [isTrainedModelModalOpen, setIsTrainedModelModalOpen] = useState(
+        false
+    );
+    const [isInputModalOpen, setIsInputModalOpen] = useState(
         false
     );
     const [drawerOpen, setDrawerOpen] = React.useState(false);
     const [resultDrawerOpen, setResultDrawerOpen] = useState(false);
     const [api, contextHolder] = notification.useNotification();
-    const [trainedWeightList, setTrainingWeightList] = useState([]);
+    const [trainedWeightList, setTrainedWeightList] = useState([]);
     const [weightStatusList, setWeightStatusList] = useState([]);
+
+    const [path, setPath] = useState("default");
+    const [newname, setnewname] = useState("default");
 
     const showResultDrawer = () => {
         setResultDrawerOpen(true);
@@ -115,13 +122,14 @@ const BlueprintEditor = (props) => {
         setDrawerOpen(!drawerOpen);
     };
 
+
     useEffect(() => {
         // handleRootNodeChange(params.nodetype)
         // fetch trained weights
         getModelList(null, (res) => {
             console.log(res.data);
             if (res.data["code"] === 200) {
-                setTrainingWeightList(res.data["weights"]);
+                setTrainedWeightList(res.data["weights"]);
             } else {
                 console.log("request error");
             }
@@ -275,6 +283,19 @@ const BlueprintEditor = (props) => {
     const handleCancel = () => {
         setIsModelStatusModalOpen(false);
     };
+    const handleTrainedWeightModalOk = () => {
+        setIsTrainedModelModalOpen(false);
+    };
+    const handleTrainedWeightModalCancel = () => {
+        setIsTrainedModelModalOpen(false);
+    };
+    const handleInputModalOk = () => {
+        setIsInputModalOpen(false);
+    };
+    const handleInputModalCancel = () => {
+        setIsInputModalOpen(false);
+    };
+
 
     // 用于模版切换
     const handleRootNodeChange = (value) => {
@@ -344,6 +365,18 @@ const BlueprintEditor = (props) => {
             if (res.data["code"] === 200) {
                 setWeightStatusList(res.data["weights"]);
                 setIsModelStatusModalOpen(true)
+            } else {
+                console.log("request error");
+            }
+        })
+    }
+
+    const showTrainedWeightModal = () => {
+        getModelList(null, (res) => {
+            console.log(res.data);
+            if (res.data["code"] === 200) {
+                setTrainedWeightList(res.data["weights"]);
+                setIsTrainedModelModalOpen(true)
             } else {
                 console.log("request error");
             }
@@ -426,11 +459,18 @@ const BlueprintEditor = (props) => {
                             结果
                         </Button>
                         <Button
-                            type="secondary"
+                            type="primary"
                             icon={<LineChartOutlined />}
                             onClick={showWeightStatusModal}
                         >
                             训练状态
+                        </Button>
+                        <Button
+                            type="primary"
+                            icon={<LineChartOutlined />}
+                            onClick={showTrainedWeightModal}
+                        >
+                            已训练模型
                         </Button>
                     </Toolbar>
                 </AppBar>
@@ -506,7 +546,7 @@ const BlueprintEditor = (props) => {
                     />
 
                     <Modal
-                        title="打开"
+                        title="训练状态"
                         open={isModelStatusModalOpen}
                         onOk={handleOk}
                         onCancel={handleCancel}
@@ -526,11 +566,11 @@ const BlueprintEditor = (props) => {
                                         <ListItemIcon>
                                             {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
                                         </ListItemIcon>
-                                        <Flex horizontal>
+                                        <Flex gap="large" horizontal>
                                             <ListItemText primary={model["weight_path"]} />
                                             <ListItemText secondary={model["task"]} />
                                             <ListItemText secondary={model["status"]} />
-                                            <Flex vertical>
+                                            <Flex gap="middle" vertical>
                                                 <Button
                                                     type="primary"
                                                     icon={<LineChartOutlined />}
@@ -560,6 +600,70 @@ const BlueprintEditor = (props) => {
                             ))}
                         </List>
                     </Modal>
+                    <Modal
+                        title="已训练模型"
+                        open={isTrainedModelModalOpen}
+                        onOk={handleTrainedWeightModalOk}
+                        onCancel={handleTrainedWeightModalCancel}
+                        centered={true}
+                        width={2000}
+                        height={600}
+                        footer={null}
+                    >
+                        <List>
+                            {trainedWeightList.map((model, index) => (
+                                <ListItem key={model["weight_path"]} disablePadding>
+                                    <ListItemButton
+                                        onClick={(e) => {
+                                            // addPredictNode(model["weight_path"])
+                                        }}
+                                    >
+                                        <Flex gap="large" horizontal>
+                                            <ListItemIcon>
+                                                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+                                            </ListItemIcon>
+                                            <ListItemText primary={model["weight_path"]} />
+                                            <ListItemText secondary={model["task"]} />
+                                            <Button
+                                                type="primary"
+                                                icon={<LineChartOutlined />}
+                                                onClick={(e) => {
+                                                    console.log(model['weight_path']);
+                                                    setPath(model['weight_path'])
+                                                    setIsInputModalOpen(true)
+                                                }}
+                                            >
+                                                修改名称
+                                            </Button>
+                                            <Button
+                                                type="primary"
+                                                icon={<LineChartOutlined />}
+                                                onClick={(e) => {
+                                                    console.log(model['weight_path']);
+                                                    removeTrainedModel({
+                                                        path: model['weight_path']
+                                                    }, (res) => {
+                                                        console.log('remove');
+                                                        getModelList(null, (res) => {
+                                                            console.log(res.data);
+                                                            if (res.data["code"] === 200) {
+                                                                setTrainedWeightList(res.data["weights"]);
+                                                            } else {
+                                                                console.log("request error");
+                                                            }
+                                                        })
+                                                    })
+                                                }}
+                                            >
+                                                删除
+                                            </Button>
+                                        </Flex>
+
+                                    </ListItemButton>
+                                </ListItem>
+                            ))}
+                        </List>
+                    </Modal>
                 </Box>
             </Box>
             <Box>
@@ -583,6 +687,42 @@ const BlueprintEditor = (props) => {
                 </Drawer>
             </Box>
 
+            <Modal
+                title="修改"
+                open={isInputModalOpen}
+                onOk={handleInputModalOk}
+                onCancel={handleInputModalCancel}
+                centered={true}
+                width={1000}
+                height={400}
+                footer={null}
+            >
+                <Input placeholder="Basic usage" onChange={e => { setnewname(e.target.value) }} />
+                <Button
+                    type="primary"
+                    icon={<LineChartOutlined />}
+                    onClick={(e) => {
+                        renameTrainedModel({
+                            path: path,
+                            newname: newname
+                        }, (res) => {
+                            console.log('rename');
+                            getModelList(null, (res) => {
+                                console.log(res.data);
+                                if (res.data["code"] === 200) {
+                                    setTrainedWeightList(res.data["weights"]);
+                                    setIsInputModalOpen(false);
+                                } else {
+                                    console.log("request error");
+                                    setIsInputModalOpen(false);
+                                }
+                            })
+                        })
+                    }}
+                >
+                    结果
+                </Button>
+            </Modal>
             {/* right drawer for results */}
             <RunBPEmptyContainer nodes={logicNodes} window={window} key={key} />
         </div>

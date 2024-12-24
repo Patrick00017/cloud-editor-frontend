@@ -58,6 +58,19 @@ export const removeTrainedModel = (variables, callback) => {
             callback(response);
         });
 };
+export const renameTrainedModel = (variables, callback) => {
+    axios
+        .post(constants.TIMMIP + "/rename", variables, {
+            headers: {
+                "Authorization": constants.JWT_HEADER + localStorage.getItem("jwt"),
+                "Cache-Control": "no-cache",
+                "Content-Type": "multipart/form-data"
+            },
+        })
+        .then((response) => {
+            callback(response);
+        });
+};
 
 export const postCode = (variables, callback) => {
     axios
