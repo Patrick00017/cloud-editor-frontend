@@ -278,8 +278,8 @@ config
         outputs: (ports) => [ports.boolean()],
     })
     .addNodeType({
-        type: "model_train",
-        label: "模型训练",
+        type: "model_cls_train",
+        label: "分类模型训练",
         description: "深度神经网络",
         initialWidth: 200,
         inputs: (ports) => [
@@ -298,6 +298,46 @@ config
             ports.number({
                 name: "batch_size",
                 label: "batch大小",
+            }),
+            ports.optimizer({
+                name: "optimizer",
+                label: "优化器",
+            }),
+            ports.number({
+                name: "lr",
+                label: "学习率",
+            }),
+            ports.number({
+                name: "epoch",
+                label: "训练轮数",
+            }),
+            ports.runThis({
+                name: "run",
+                label: "是否运行",
+            }),
+        ],
+    })
+    .addNodeType({
+        type: "model_seg_train",
+        label: "分割模型训练",
+        description: "深度神经网络",
+        initialWidth: 200,
+        inputs: (ports) => [
+            ports.backbone({
+                name: "model_name",
+                label: "模型名称",
+            }),
+            ports.segdataset({
+                name: "dataset",
+                label: "数据集",
+            }),
+            ports.task({
+                name: "task",
+                label: "任务",
+            }),
+            ports.number({
+                name: "batch_size",
+                label: "批次大小",
             }),
             ports.optimizer({
                 name: "optimizer",
