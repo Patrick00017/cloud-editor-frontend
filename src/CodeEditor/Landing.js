@@ -35,7 +35,12 @@ import CodeEditorWindow from "./CodeEditorWindow";
 import { Radio, Typography } from "antd";
 const { Paragraph } = Typography;
 
-const javascriptDefault = `print('hello world')`;
+const javascriptDefault = `# list_weights()
+# list_training()
+# list_classification_backbones()
+# list_segmentation_backbones()
+# predict("mobilenetv3_large_100_20241226_190940", "classification")
+# train("resnet18", "CAMVID", 8, "adam", 0.1, 2, "segmentation")`;
 
 const Landing = () => {
   const navigate = useNavigate();

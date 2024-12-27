@@ -116,6 +116,29 @@ config
         ],
     })
     .addPortType({
+        type: "seg_backbone",
+        name: "seg_backbone",
+        label: "分割骨干网络",
+        color: Colors.red,
+        controls: [
+            Controls.select({
+                name: "backbone",
+                label: "backbone",
+                options: [
+                    { value: "resnet18", label: "resnet18" },
+                    { value: "resnet34", label: "resnet34" },
+                    { value: "resnet50", label: "resnet50" },
+                    { value: "vgg11", label: "vgg11" },
+                    { value: "vgg16", label: "vgg16" },
+                    // { value: "vit_b_16", label: "vit_b_16" },
+                    // { value: "vit_b_32", label: "vit_b_32" },
+                    { value: "shufflenet_v2_x0_5", label: "shufflenet_v2_x0_5" },
+                    { value: "shufflenet_v2_x1_0", label: "shufflenet_v2_x1_0" },
+                ],
+            }),
+        ],
+    })
+    .addPortType({
         type: "segdataset",
         name: "segdataset",
         label: "segdataset",
@@ -323,7 +346,7 @@ config
         description: "深度神经网络",
         initialWidth: 200,
         inputs: (ports) => [
-            ports.backbone({
+            ports.seg_backbone({
                 name: "model_name",
                 label: "模型名称",
             }),

@@ -18,6 +18,8 @@ const resolvePorts = (portType, data) => {
             return data.segdataset
         case 'backbone':
             return data.backbone
+        case 'seg_backbone':
+            return data.backbone
         case 'optimizer':
             return data.optimizer
         case 'task':

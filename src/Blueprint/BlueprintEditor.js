@@ -108,6 +108,7 @@ const BlueprintEditor = (props) => {
     const [newname, setnewname] = useState("default");
 
     const showResultDrawer = () => {
+        console.log(resultDrawerOpen);
         setResultDrawerOpen(true);
     };
     const onResultDrawerClose = () => {
@@ -360,11 +361,13 @@ const BlueprintEditor = (props) => {
     };
 
     const showWeightStatusModal = () => {
+        console.log(isModelStatusModalOpen);
+        setIsModelStatusModalOpen(true);
         getModelStatusList(null, (res) => {
             console.log(res.data);
             if (res.data["code"] === 200) {
                 setWeightStatusList(res.data["weights"]);
-                setIsModelStatusModalOpen(true)
+                // setIsModelStatusModalOpen(true);
             } else {
                 console.log("request error");
             }
@@ -372,11 +375,13 @@ const BlueprintEditor = (props) => {
     }
 
     const showTrainedWeightModal = () => {
+        console.log(isTrainedModelModalOpen);
+        setIsTrainedModelModalOpen(true)
         getModelList(null, (res) => {
             console.log(res.data);
             if (res.data["code"] === 200) {
                 setTrainedWeightList(res.data["weights"]);
-                setIsTrainedModelModalOpen(true)
+                // setIsTrainedModelModalOpen(true)
             } else {
                 console.log("request error");
             }
