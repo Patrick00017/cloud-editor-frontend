@@ -1,0 +1,84 @@
+Date : 2025-01-03 11:05:38
+Directory : d:\code\cloud-editor-frontend\src
+Total : 43 files,  3666 codes, 278 comments, 237 blanks, all 4181 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| JavaScript |         39 |      3,540 |        278 |        219 |      4,037 |
+| CSS        |          2 |         72 |          0 |         13 |         85 |
+| HTML       |          1 |         53 |          0 |          5 |         58 |
+| XML        |          1 |          1 |          0 |          0 |          1 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                     | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                        |         43 |      3,666 |        278 |        237 |      4,181 |
+| . (Files)                                                                |         10 |        432 |         16 |         40 |        488 |
+| Blueprint                                                                |          7 |      1,271 |         81 |         49 |      1,401 |
+| CodeEditor                                                               |          9 |        302 |         89 |         40 |        431 |
+| DataCenter                                                               |          3 |        319 |         16 |         39 |        374 |
+| Introduction                                                             |          4 |        733 |         76 |         37 |        846 |
+| Introduction (Files)                                                     |          2 |        580 |          9 |         23 |        612 |
+| Introduction\CodeList                                                    |          1 |         76 |         57 |          8 |        141 |
+| Introduction\Models                                                      |          1 |         77 |         10 |          6 |         93 |
+| Login                                                                    |          1 |         12 |          0 |          5 |         17 |
+| Result                                                                   |          2 |        102 |          0 |          9 |        111 |
+| constant                                                                 |          3 |        389 |          0 |          6 |        395 |
+| hooks                                                                    |          1 |         24 |          0 |          8 |         32 |
+| lib                                                                      |          1 |         63 |          0 |          3 |         66 |
+| utils                                                                    |          2 |         19 |          0 |          1 |         20 |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                 | language   | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| d:\code\cloud-editor-frontend\src\App.css                                | CSS        |         33 |          0 |          6 |         39 |
+| d:\code\cloud-editor-frontend\src\App.js                                 | JavaScript |         75 |          0 |          4 |         79 |
+| d:\code\cloud-editor-frontend\src\App.test.js                            | JavaScript |          7 |          0 |          2 |          9 |
+| d:\code\cloud-editor-frontend\src\Blueprint\BlueprintEditor.js           | JavaScript |        666 |         44 |         28 |        738 |
+| d:\code\cloud-editor-frontend\src\Blueprint\BlueprintStage.js            | JavaScript |         24 |          0 |          2 |         26 |
+| d:\code\cloud-editor-frontend\src\Blueprint\FlumeConfig.js               | JavaScript |        396 |         31 |          5 |        432 |
+| d:\code\cloud-editor-frontend\src\Blueprint\FlumeEngine.js               | JavaScript |         46 |          2 |          3 |         51 |
+| d:\code\cloud-editor-frontend\src\Blueprint\MnistClassificationResult.js | JavaScript |         35 |          1 |          2 |         38 |
+| d:\code\cloud-editor-frontend\src\Blueprint\ModelStatusList.js           | JavaScript |          0 |          0 |          1 |          1 |
+| d:\code\cloud-editor-frontend\src\Blueprint\RunBPEmptyContainer.js       | JavaScript |        104 |          3 |          8 |        115 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\CodeEditorTabs.js           | JavaScript |         18 |         42 |          8 |         68 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\CodeEditorWindow.js         | JavaScript |         19 |          0 |          3 |         22 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\CustomInput.js              | JavaScript |         19 |          0 |          3 |         22 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\Footer.js                   | JavaScript |         70 |          0 |          3 |         73 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\Landing.js                  | JavaScript |         96 |          2 |          9 |        107 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\LanguagesDropdown.js        | JavaScript |         16 |          0 |          3 |         19 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\OutputDetails.js            | JavaScript |         26 |          0 |          3 |         29 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\OutputWindow.js             | JavaScript |         18 |         44 |          5 |         67 |
+| d:\code\cloud-editor-frontend\src\CodeEditor\ThemeDropdown.js            | JavaScript |         20 |          1 |          3 |         24 |
+| d:\code\cloud-editor-frontend\src\DataCenter\CanvasComponent.js          | JavaScript |         26 |          3 |          7 |         36 |
+| d:\code\cloud-editor-frontend\src\DataCenter\GridCanvas.js               | JavaScript |         14 |          0 |          2 |         16 |
+| d:\code\cloud-editor-frontend\src\DataCenter\index.js                    | JavaScript |        279 |         13 |         30 |        322 |
+| d:\code\cloud-editor-frontend\src\Introduction\CodeList\CodeList.js      | JavaScript |         76 |         57 |          8 |        141 |
+| d:\code\cloud-editor-frontend\src\Introduction\Introduction.js           | JavaScript |        508 |          4 |         13 |        525 |
+| d:\code\cloud-editor-frontend\src\Introduction\Models\ModelList.js       | JavaScript |         77 |         10 |          6 |         93 |
+| d:\code\cloud-editor-frontend\src\Introduction\TestIntroduction.js       | JavaScript |         72 |          5 |         10 |         87 |
+| d:\code\cloud-editor-frontend\src\Login\login.js                         | JavaScript |         12 |          0 |          5 |         17 |
+| d:\code\cloud-editor-frontend\src\Requests.js                            | JavaScript |        160 |          6 |         10 |        176 |
+| d:\code\cloud-editor-frontend\src\Result\Result.js                       | JavaScript |         16 |          0 |          2 |         18 |
+| d:\code\cloud-editor-frontend\src\Result\ResultLanding.js                | JavaScript |         86 |          0 |          7 |         93 |
+| d:\code\cloud-editor-frontend\src\constant\customStyles.js               | JavaScript |         53 |          0 |          2 |         55 |
+| d:\code\cloud-editor-frontend\src\constant\languageOptions.js            | JavaScript |        278 |          0 |          3 |        281 |
+| d:\code\cloud-editor-frontend\src\constant\statuses.js                   | JavaScript |         58 |          0 |          1 |         59 |
+| d:\code\cloud-editor-frontend\src\hooks\useKeyPress.js                   | JavaScript |         24 |          0 |          8 |         32 |
+| d:\code\cloud-editor-frontend\src\index.css                              | CSS        |         39 |          0 |          7 |         46 |
+| d:\code\cloud-editor-frontend\src\index.js                               | JavaScript |         51 |          6 |          3 |         60 |
+| d:\code\cloud-editor-frontend\src\lib\defineTheme.js                     | JavaScript |         63 |          0 |          3 |         66 |
+| d:\code\cloud-editor-frontend\src\logo.svg                               | XML        |          1 |          0 |          0 |          1 |
+| d:\code\cloud-editor-frontend\src\reportWebVitals.js                     | JavaScript |         12 |          0 |          2 |         14 |
+| d:\code\cloud-editor-frontend\src\setupTests.js                          | JavaScript |          1 |          4 |          1 |          6 |
+| d:\code\cloud-editor-frontend\src\testcanvas.html                        | HTML       |         53 |          0 |          5 |         58 |
+| d:\code\cloud-editor-frontend\src\utils\constant.js                      | JavaScript |         16 |          0 |          0 |         16 |
+| d:\code\cloud-editor-frontend\src\utils\general.js                       | JavaScript |          3 |          0 |          1 |          4 |
+| Total                                                                    |            |      3,666 |        278 |        237 |      4,181 |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+

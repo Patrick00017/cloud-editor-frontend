@@ -11,40 +11,6 @@ import { Tree } from 'antd';
 const { Title } = Typography;
 const { DirectoryTree } = Tree;
 
-// const treeData = [
-//     {
-//         title: 'parent 0',
-//         key: '0-0',
-//         children: [
-//             {
-//                 title: 'leaf 0-0',
-//                 key: '0-0-0',
-//                 isLeaf: true,
-//             },
-//             {
-//                 title: 'leaf 0-1',
-//                 key: '0-0-1',
-//                 isLeaf: true,
-//             },
-//         ],
-//     },
-//     {
-//         title: 'parent 1',
-//         key: '0-1',
-//         children: [
-//             {
-//                 title: 'leaf 1-0',
-//                 key: '0-1-0',
-//                 isLeaf: true,
-//             },
-//             {
-//                 title: 'leaf 1-1',
-//                 key: '0-1-1',
-//                 isLeaf: true,
-//             },
-//         ],
-//     },
-// ];
 const treeData = [
     {
         title: 'src',
@@ -87,11 +53,6 @@ const CodeList = ({onFileSelect}) => {
 
     const onSelect = (keys, info) => {
         console.log('Trigger Select', keys, info);
-        // console.log(keys.length)
-        // console.log(keys[0].split("-").length)
-        // if(keys.length === 1 && keys[0].split("-").length === 3) {
-        //     onFileSelect(keys, info);
-        // }
         console.log(info.node)
         navigate(`/editor/${info.node.key}/${info.node.title}`)
     };
@@ -101,25 +62,6 @@ const CodeList = ({onFileSelect}) => {
 
     useEffect(() => {
         console.log("codelist")
-        // loadMoreData();
-
-        // getCodeList({userid: 1}, (response)=>{
-        //     console.log(response)
-        //     let l = []
-        //     // setData(response.data.list)
-        //     const resList = response.data.list.map((item)=>{
-        //         l.push({
-        //             title: item.filename + '.py',
-        //             key: item.id,
-        //             path: item.path,
-        //             isLeaf: true,
-        //         })
-        //     })
-        //     setTree({
-        //         ...tree,
-        //         children: l
-        //     })
-        // })
     }, []);
 
     return (

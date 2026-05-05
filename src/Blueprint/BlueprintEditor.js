@@ -457,21 +457,21 @@ const BlueprintEditor = (props) => {
                             <MenuIcon />
                         </IconButton>
                         <Button
-                            type="primary"
+                            type="text"
                             icon={<LineChartOutlined />}
                             onClick={showResultDrawer}
                         >
                             结果
                         </Button>
                         <Button
-                            type="primary"
+                            type="text"
                             icon={<LineChartOutlined />}
                             onClick={showWeightStatusModal}
                         >
                             训练状态
                         </Button>
                         <Button
-                            type="primary"
+                            type="text"
                             icon={<LineChartOutlined />}
                             onClick={showTrainedWeightModal}
                         >
@@ -596,7 +596,7 @@ const BlueprintEditor = (props) => {
                                                         })
                                                     }}
                                                 >
-                                                    结果
+                                                    取消
                                                 </Button>
                                             </Flex>
                                         </Flex>
@@ -693,7 +693,7 @@ const BlueprintEditor = (props) => {
             </Box>
 
             <Modal
-                title="修改"
+                title="修改模型名称"
                 open={isInputModalOpen}
                 onOk={handleInputModalOk}
                 onCancel={handleInputModalCancel}
@@ -702,7 +702,8 @@ const BlueprintEditor = (props) => {
                 height={400}
                 footer={null}
             >
-                <Input placeholder="Basic usage" onChange={e => { setnewname(e.target.value) }} />
+                <Space direction="vertical" size="middle" style={{ display: 'flex' }}>
+                <Input placeholder="模型名称" onChange={e => { setnewname(e.target.value) }} />
                 <Button
                     type="primary"
                     icon={<LineChartOutlined />}
@@ -727,6 +728,8 @@ const BlueprintEditor = (props) => {
                 >
                     结果
                 </Button>
+                </Space>
+                
             </Modal>
             {/* right drawer for results */}
             <RunBPEmptyContainer nodes={logicNodes} window={window} key={key} />

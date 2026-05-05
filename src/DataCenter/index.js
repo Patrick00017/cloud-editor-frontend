@@ -47,13 +47,6 @@ const App = () => {
     }
 
     return (
-        // <div className={'w-full h-full flex flex-row gap-1 justify-center items-center'}>
-        //     <GridCanvas batchImages={originalImages}/>
-        //     <Button onClick={()=>{
-        //         transform()
-        //     }}>变换</Button>
-        //     <GridCanvas batchImages={transformImages}/>
-        // </div>
         <div className={"bg-gray-200 font-sans leading-normal tracking-normal w-full"}>
             <div className="w-full m-0 p-0 bg-cover bg-bottom"
                 // style={
